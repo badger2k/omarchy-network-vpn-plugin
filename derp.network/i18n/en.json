@@ -1,0 +1,7 @@
+{
+  "vpn.title": "VPN",
+  "vpn.vpn": "VPN",
+  "vpn.wireguard": "WireGuard",
+  "vpn.connectedTo": "VPN: %1",
+  "vpn.connectingTo": "Connecting VPN: %1"
+}
