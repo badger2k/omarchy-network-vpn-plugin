@@ -12,8 +12,8 @@ import "Vpn.js" as Vpn
 
 Panel {
   id: root
-  moduleName: "badger2k.network"
-  ipcTarget: "badger2k.network"
+  moduleName: "network.vpn"
+  ipcTarget: "network.vpn"
   // manageIpc: false so this panel can own the single IpcHandler the target
   // permits — needed for the toggleNetwork method below.
   manageIpc: false
@@ -387,7 +387,7 @@ Panel {
   }
 
   ShellIpc {
-    target: "badger2k.network"
+    target: "network.vpn"
 
     function open() { root.open() }
     function close() { root.close() }
@@ -395,7 +395,7 @@ Panel {
     function hide() { root.close() }
     function toggle() { root.toggle() }
     function toggleNetwork() { root.toggleNetwork() }
-    // omarchy-shell badger2k.network toggleVpn <name-or-uuid>
+    // omarchy-shell network.vpn toggleVpn <name-or-uuid>
     function toggleVpn(nameOrUuid: string) { root.toggleVpnByName(nameOrUuid) }
     // Compat routes for configs that summon the centered cards through the
     // network target; both cards are their own plugins now.

@@ -10,7 +10,7 @@ A clone of the [Omarchy](https://omarchy.org/) shell's built-in network panel
   into the lock variant at the same signal strength (a VPN shield on wired),
   and the tooltip names the active VPN. It follows changes made anywhere
   (`nmcli`, scripts) through `nmcli monitor`, no polling.
-- **IPC:** `omarchy-shell badger2k.network toggleVpn <name-or-uuid>`, for keybindings.
+- **IPC:** `omarchy-shell network.vpn toggleVpn <name-or-uuid>`, for keybindings.
 
 Everything else (Wi-Fi list, DNS provider, band selection, QR, speed test)
 is the stock panel.
@@ -19,18 +19,18 @@ is the stock panel.
 
 ```bash
 git clone https://github.com/badger2k/omarchy-network-vpn-plugin
-cp -r omarchy-network-vpn-plugin/badger2k.network ~/.config/omarchy/plugins/
+cp -r omarchy-network-vpn-plugin/network.vpn ~/.config/omarchy/plugins/
 ```
 
-Then replace `omarchy.network` with `badger2k.network` in the `bar.layout`
+Then replace `omarchy.network` with `network.vpn` in the `bar.layout`
 section of `~/.config/omarchy/shell.json`, and run `omarchy restart shell`.
 
 The manifest declares `"clonedFrom": "omarchy.network"`, so shortcuts that
 open the stock panel (`Super+Ctrl+N`) open this one instead. To go back,
 put `omarchy.network` back in `shell.json`.
 
-To install it under your own id, rename the folder to `<you>.network` and
-replace `badger2k.network` in `manifest.json` and `Panel.qml`.
+To install it under another id, rename the folder and
+replace `network.vpn` in `manifest.json` and `Panel.qml`.
 
 ## Requirements
 
